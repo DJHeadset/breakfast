@@ -89,7 +89,7 @@ function Welcome() {
         if (!res.ok) throw new Error("Watchlist request failed");
 
         const result = await res.json();
-        const count = result.creators.reduce(
+        const count = result.reduce(
           (total, creator) =>
             total + creator.videos.filter((video) => video.new === true).length,
           0,
@@ -116,11 +116,15 @@ function Welcome() {
       }
     };
 
-    getWeather();
-    getWatchlistCount();
-    fetchMessages();
+    const refreshDashboard = () => {
+      getWeather();
+      getWatchlistCount();
+      fetchMessages();
+    };
 
-    const interval = setInterval(getWeather, 15 * 60 * 1000);
+    refreshDashboard();
+
+    const interval = setInterval(refreshDashboard, 15 * 60 * 1000);
 
     return () => clearInterval(interval);
   }, []);
